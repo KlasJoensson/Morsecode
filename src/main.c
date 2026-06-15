@@ -374,7 +374,7 @@ void blink(char key) {
 		long_blink();
 		break;
 	case '@':
-		LOG_INF("Sending @ (as punctuation mark)");
+		LOG_INF("Sending @ (punctuation mark)");
 		short_blink();
 		long_blink();
 		short_blink();
@@ -382,7 +382,7 @@ void blink(char key) {
 		short_blink();
 		long_blink();
 		/*
-		LOG_INF("Sending @ (as procedure sign)");
+		LOG_INF("Sending @ (procedure sign: End of transition)");
 		short_blink();
 		short_blink();
 		short_blink();
@@ -442,6 +442,55 @@ void blink(char key) {
 		short_blink();
 		short_blink();
 		short_blink();
+		break;
+	case '=':
+		LOG_INF("Sending = (section separator)");
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '+':
+		LOG_INF("Sending + (end sign)");
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case '#':
+		LOG_INF("Sending # (distinguishing mark)");
+		short_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '§':
+		LOG_INF("Sending § (understood sign/verified)");
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case '~':
+		LOG_INF("Sending ~ (listening sign)");
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '_':
+		LOG_INF("Sending @ (procedure sign: End of transition)");
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
 		break;
 	default:
 		char str[2] = {key, '\0'};
