@@ -46,85 +46,200 @@ struct letter {
 K_MSGQ_DEFINE(letters, sizeof(struct letter), 10, 1);
 
 void blink(char key) {
-	char str[2] = {key, '\0'};
-	char key_str[5] = "";
-	strcpy(key_str,str);
-	LOG_INF("Reserving '%s'", key_str);
-
+	
 	switch (key) {
 	case 'A':
 	case 'a':
-			LOG_INF("Sending A");
-			short_blink();
-			long_blink();
-			break;
+		LOG_INF("Sending A");
+		short_blink();
+		long_blink();
+		break;
 	case 'B':
 	case 'b':
-			LOG_INF("Sending B");
-			long_blink();
-			short_blink();
-			short_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending B");
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
 	case 'C':
 	case 'c':
-			LOG_INF("Sending C");
-			long_blink();
-			short_blink();
-			long_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending C");
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
 	case 'D':
 	case 'd':
-			LOG_INF("Sending D");
-			long_blink();
-			short_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending D");
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
 	case 'E':
 	case 'e':
-			LOG_INF("Sending E");
-			short_blink();
-			break;
+		LOG_INF("Sending E");
+		short_blink();
+		break;
 	case 'F':
 	case 'f':
-			LOG_INF("Sending F");
-			short_blink();
-			short_blink();
-			long_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending F");
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
 	case 'G':
 	case 'g':
-			LOG_INF("Sending G");
-			long_blink();
-			long_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending G");
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
 	case 'H':
 	case 'h':
-			LOG_INF("Sending H");
-			short_blink();
-			short_blink();
-			short_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending H");
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
 	case 'I':
 	case 'i':
-			LOG_INF("Sending I");
-			short_blink();
-			short_blink();
-			break;
+		LOG_INF("Sending I");
+		short_blink();
+		short_blink();
+		break;
 	case 'J':
 	case 'j':
-			LOG_INF("Sending J");
-			short_blink();
-			long_blink();
-			long_blink();
-			long_blink();
-			break;
+		LOG_INF("Sending J");
+		short_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		break;
+	case 'K':
+	case 'k':
+		LOG_INF("Sending K");
+		long_blink();
+		short_blink();
+		long_blink();
+		break;
+	case 'L':
+	case 'l':
+		LOG_INF("Sending L");
+		short_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
+	case 'M':
+	case 'm':
+		LOG_INF("Sending M");
+		long_blink();
+		long_blink();
+		break;
+	case 'N':
+	case 'n':
+		LOG_INF("Sending N");
+		long_blink();
+		short_blink();
+		break;
+	case 'O':
+	case 'o':
+		LOG_INF("Sending O");
+		long_blink();
+		long_blink();
+		long_blink();
+		break;
+	case 'P':
+	case 'p':
+		LOG_INF("Sending P");
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
+	case 'Q':
+	case 'q':
+		LOG_INF("Sending Q");
+		long_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		break;
+	case 'R':
+	case 'r':
+		LOG_INF("Sending R");
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case 'S':
+	case 's':
+		LOG_INF("Sending S");
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
+	case 'T':
+	case 't':
+		LOG_INF("Sending T");
+		long_blink();
+		break;
+	case 'U':
+	case 'u':
+		LOG_INF("Sending U");
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case 'V':
+	case 'v':
+		LOG_INF("Sending V");
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case 'W':
+	case 'w':
+		LOG_INF("Sending W");
+		short_blink();
+		long_blink();
+		long_blink();
+		break;
+	case 'X':
+	case 'x':
+		LOG_INF("Sending X");
+		long_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case 'Y':
+	case 'y':
+		LOG_INF("Sending Y");
+		long_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		break;
+	case 'Z':
+	case 'z':
+		LOG_INF("Sending Z");
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
 	default:
-			break;
+		char str[2] = {key, '\0'};
+		char key_str[5] = "";
+		strcpy(key_str,str);
+		LOG_INF("Not implemented: '%s'", key_str);
+		break;
 	}
 }
 
