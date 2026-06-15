@@ -28,7 +28,6 @@ static const void short_blink(void) {
 	k_msleep(250);
 	gpio_pin_toggle_dt(&led0);
 	k_msleep(250);
-	LOG_INF("*");
 }
 
 static const void long_blink(void) {
@@ -36,7 +35,6 @@ static const void long_blink(void) {
 	k_msleep(750);
 	gpio_pin_toggle_dt(&led0);
 	k_msleep(250);
-	LOG_INF("-");
 }
 
 struct letter {
@@ -313,6 +311,137 @@ void blink(char key) {
 		long_blink();
 		long_blink();
 		long_blink();
+		break;
+	case '?':
+		LOG_INF("Sending ?");
+		short_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '!':
+		LOG_INF("Sending !");
+		short_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
+	case ',':
+		LOG_INF("Sending ,");
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		break;
+	case '.':
+		LOG_INF("Sending .");
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '-':
+		LOG_INF("Sending -");
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '(':
+		LOG_INF("Sending (");
+		long_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
+	case ')':
+		LOG_INF("Sending )");
+		long_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '@':
+		LOG_INF("Sending @ (as punctuation mark)");
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		/*
+		LOG_INF("Sending @ (as procedure sign)");
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		*/
+		break;
+	case '/':
+		LOG_INF("Sending /");
+		long_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case '%':
+		LOG_INF("Sending %%");
+		short_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '"':
+		LOG_INF("Sending \"");
+		short_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case '\'':
+		LOG_INF("Sending '");
+		short_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
+	case ';':
+		LOG_INF("Sending ;");
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		long_blink();
+		short_blink();
+		break;
+	case ':':
+		LOG_INF("Sending :");
+		long_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
 		break;
 	default:
 		char str[2] = {key, '\0'};
