@@ -4,50 +4,151 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/drivers/uart.h>
 
+LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
+
 /* Get LED0 from devicetree using alias */
 #define LED0_NODE DT_ALIAS(led0)
+#define UART0_NODE DT_NODELABEL(uart0)
+#define RECEIVE_BUFF_SIZE 		10
+#define RECEIVE_TIMEOUT 		100
+#define THREAD0_STACKSIZE   	512
+#define WORQ_THREAD_STACK_SIZE 	512
+#define THREAD0_PRIORITY 		2
+#define WORKQ_PRIORITY	 		4
 
 /* GPIO specification from devicetree */
 static const struct gpio_dt_spec led0 = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+const struct device *uart= DEVICE_DT_GET(UART0_NODE);
 static uint8_t tx_buf[] =   {"Morse code\r\n"
-                             "Press any key keyboard to send that as mores code on LEDS 0 \r\n"};
+  "Press any key keyboard to send that as Mores code on LED 0 \r\n"};
 static uint8_t rx_buf[RECEIVE_BUFF_SIZE] = {0};
+
+static const void short_blink(void) {
+	gpio_pin_toggle_dt(&led0);
+	k_msleep(250);
+	gpio_pin_toggle_dt(&led0);
+	k_msleep(250);
+	LOG_INF("*");
+}
+
+static const void long_blink(void) {
+	gpio_pin_toggle_dt(&led0);
+	k_msleep(750);
+	gpio_pin_toggle_dt(&led0);
+	k_msleep(250);
+	LOG_INF("-");
+}
+
+struct letter {
+	char key;
+};
+
+K_MSGQ_DEFINE(letters, sizeof(struct letter), 10, 1);
+
+void blink(char key) {
+	char str[2] = {key, '\0'};
+	char key_str[5] = "";
+	strcpy(key_str,str);
+	LOG_INF("Reserving '%s'", key_str);
+
+	switch (key) {
+	case 'A':
+	case 'a':
+			LOG_INF("Sending A");
+			short_blink();
+			long_blink();
+			break;
+	case 'B':
+	case 'b':
+			LOG_INF("Sending B");
+			long_blink();
+			short_blink();
+			short_blink();
+			short_blink();
+			break;
+	case 'C':
+	case 'c':
+			LOG_INF("Sending C");
+			long_blink();
+			short_blink();
+			long_blink();
+			short_blink();
+			break;
+	case 'D':
+	case 'd':
+			LOG_INF("Sending D");
+			long_blink();
+			short_blink();
+			short_blink();
+			break;
+	case 'E':
+	case 'e':
+			LOG_INF("Sending E");
+			short_blink();
+			break;
+	case 'F':
+	case 'f':
+			LOG_INF("Sending F");
+			short_blink();
+			short_blink();
+			long_blink();
+			short_blink();
+			break;
+	case 'G':
+	case 'g':
+			LOG_INF("Sending G");
+			long_blink();
+			long_blink();
+			short_blink();
+			break;
+	case 'H':
+	case 'h':
+			LOG_INF("Sending H");
+			short_blink();
+			short_blink();
+			short_blink();
+			short_blink();
+			break;
+	case 'I':
+	case 'i':
+			LOG_INF("Sending I");
+			short_blink();
+			short_blink();
+			break;
+	case 'J':
+	case 'j':
+			LOG_INF("Sending J");
+			short_blink();
+			long_blink();
+			long_blink();
+			long_blink();
+			break;
+	default:
+			break;
+	}
+}
 
 static void uart_cb(const struct device *dev, struct uart_event *evt, void *user_data)
 {
-    switch (evt->type) {
+	switch (evt->type) {
 
 	case UART_RX_RDY:
 		if ((evt->data.rx.len) == 1) {
-            char key = evt->data.rx.buf[evt->data.rx.offset];
-			switch (key) {
-            case 'A':
-            case 'a':
-                LOG_INF("Sending A")
-                short_blink();
-                long_blink();
-                break;
-            case 'B':
-            case 'b':
-                LOG_INF("Sending B")
-                long_blink();
-                short_blink();
-                short_blink();
-                short_blink();
-                break;
-            case 'C':
-            case 'c':
-                LOG_INF("Sending C")
-                long_blink();
-                short_blink();
-                long_blink();
-                short_blink();
-                break;
-            default:
-                break;
-            }
+			char key = evt->data.rx.buf[evt->data.rx.offset];
+			if (evt->data.rx.buf[evt->data.rx.offset] == '1') {
+				gpio_pin_toggle_dt(&led0);
+			} else if (evt->data.rx.buf[evt->data.rx.offset] == '2') {
+				gpio_pin_toggle_dt(&led0);
+			} else if (evt->data.rx.buf[evt->data.rx.offset] == '3') {
+				gpio_pin_toggle_dt(&led0);
+			}
+			
+			while (k_msgq_put(&letters, &key, K_NO_WAIT) != 0) {
+            	/* message queue is full: purge old data & try again */
+            	k_msgq_purge(&letters);
+        	} 
 		}
-		break;
+	break;
 	case UART_RX_DISABLED:
 		uart_rx_enable(dev, rx_buf, sizeof rx_buf, RECEIVE_TIMEOUT);
 		break;
@@ -57,21 +158,19 @@ static void uart_cb(const struct device *dev, struct uart_event *evt, void *user
 	}
 }
 
-static void short_blink(void) {
-    gpio_pin_toggle_dt(&led0);
-    k_msleep(250)
-    gpio_pin_toggle_dt(&led0);
-    k_msleep(250)
-    LOG_INF("*")
+void blink_thread(void)
+{
+	struct letter key;
+
+	while (1) {
+		 /* get a data item */
+        k_msgq_get(&letters, &key, K_FOREVER);
+		blink(key.key);
+	}
 }
 
-static void long_blink(void) {
-    gpio_pin_toggle_dt(&led0);
-    k_msleep(750)
-    gpio_pin_toggle_dt(&led0);
-    k_msleep(250)
-    LOG_INF("-")
-}
+K_THREAD_DEFINE(blink_thread_id, THREAD0_STACKSIZE, blink_thread, NULL, 
+		NULL, NULL, THREAD0_PRIORITY, 0, 0);
 
 int main(void)
 {
@@ -110,7 +209,12 @@ int main(void)
 		return -1;
 	}
 
+	// Makes sure that the led is off...
+	gpio_pin_set_dt(&led0, 0);
+
 	LOG_INF("Morse code started");
 
     return 0;
 }
+
+
