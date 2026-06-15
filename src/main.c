@@ -234,6 +234,86 @@ void blink(char key) {
 		short_blink();
 		short_blink();
 		break;
+	case '1':
+		LOG_INF("Sending 1");
+		short_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		break;
+	case '2':
+		LOG_INF("Sending 2");
+		short_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		break;
+	case '3':
+		LOG_INF("Sending 3");
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		long_blink();
+		break;
+	case '4':
+		LOG_INF("Sending 4");
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		long_blink();
+		break;
+	case '5':
+		LOG_INF("Sending 5");
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '6':
+		LOG_INF("Sending 6");
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '7':
+		LOG_INF("Sending 7");
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '8':
+		LOG_INF("Sending 8");
+		long_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		short_blink();
+		break;
+	case '9':
+		LOG_INF("Sending 9");
+		long_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		short_blink();
+		break;
+	case '0':
+		LOG_INF("Sending 0");
+		long_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		long_blink();
+		break;
 	default:
 		char str[2] = {key, '\0'};
 		char key_str[5] = "";
